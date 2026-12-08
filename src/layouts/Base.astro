@@ -1,12 +1,13 @@
 ---
 import '../styles/global.css';
+import serifFont from '../../node_modules/geist/dist/fonts/geist-serif/GeistSerif-Regular.woff2?url';
 
 interface Props {
   title: string;
   description?: string;
 }
 
-const site = "lee's blog";
+const site = "Lee's Blog";
 const { title, description } = Astro.props;
 const fullTitle = title === site ? title : `${title} · ${site}`;
 const path = Astro.url.pathname;
@@ -25,6 +26,7 @@ const tagsCurrent = path.startsWith('/tags/');
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="alternate" type="application/rss+xml" title={site} href="/rss.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>

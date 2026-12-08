@@ -1,3 +1,20 @@
+/* Static Regular only (round dots). The variable serif and the square, triangle, and heart cuts stay out. */
+@font-face {
+  font-family: "Geist Serif";
+  src: url("../../node_modules/geist/dist/fonts/geist-serif/GeistSerif-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --bg: #f7f6f3;
@@ -6,8 +23,8 @@
   --line: #e3dfd6;
   --link: #0e4d5c;
   --code-bg: #eeece6;
-  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  --font: "Geist Serif", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, "Times New Roman", Times, serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
   --measure: 65ch;
 }
 
@@ -89,10 +106,21 @@ body {
   border-bottom: 1px solid var(--line);
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.site-title {
+  /* Geist Serif ships one weight. Size carries the hierarchy; don't faux-bold. */
+  font-weight: 400;
+  font-synthesis: none;
+}
+
 .site-title {
   color: var(--fg);
   font-size: 1.05rem;
-  font-weight: 600;
   letter-spacing: -0.02em;
   text-decoration: none;
 }
@@ -116,7 +144,6 @@ body {
 h1 {
   margin: 0 0 1.15rem;
   font-size: 1.85rem;
-  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.15;
 }
@@ -125,7 +152,10 @@ a {
   color: var(--link);
 }
 
-code {
+code,
+kbd,
+samp,
+pre {
   font-family: var(--mono);
 }
 
@@ -182,7 +212,6 @@ code {
 .post-list h2 {
   margin: 0;
   font-size: 1.2rem;
-  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.3;
 }

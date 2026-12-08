@@ -1,4 +1,4 @@
-# lee's blog
+# Lee's Blog
 
 A personal blog built with Astro, published at <https://leeburden.github.io>.
 
