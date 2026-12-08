@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, tagPath } from '../../lib/posts';
+
+const posts = await getPosts();
+const counts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+}
+const tags = [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0], 'en'));
+---
+
+<Base title="Tags" description="All tags on lee's blog.">
+  <h1>Tags</h1>
+  {
+    tags.length === 0 ? (
+      <p class="empty">No tags yet.</p>
+    ) : (
+      <ul class="tag-list">
+        {tags.map(([tag, count]) => (
+          <li>
+            <a href={tagPath(tag)}>{tag}</a>
+            <span class="count">{count}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Base>

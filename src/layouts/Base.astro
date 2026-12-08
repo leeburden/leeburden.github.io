@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const site = "lee's blog";
+const { title, description } = Astro.props;
+const fullTitle = title === site ? title : `${title} · ${site}`;
+const path = Astro.url.pathname;
+const postsCurrent = path === '/' || path.startsWith('/posts/');
+const tagsCurrent = path.startsWith('/tags/');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title={site} href="/rss.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="site-title" href="/">{site}</a>
+        <nav class="site-nav" aria-label="Site">
+          <a href="/" aria-current={postsCurrent ? 'page' : undefined}>Posts</a>
+          <a href="/tags/" aria-current={tagsCurrent ? 'page' : undefined}>Tags</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </header>
+      <main id="content">
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>
