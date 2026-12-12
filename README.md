@@ -1,6 +1,6 @@
 # Lee's Blog
 
-A personal blog built with Astro, published at <https://leeburden.github.io>.
+A personal blog built with Astro, published at <https://leeburden.com>.
 
 ## Add a post
 
