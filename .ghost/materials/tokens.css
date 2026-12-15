@@ -1,0 +1,99 @@
+/* Extracted from src/styles/global.css, src/layouts/Base.astro, and astro.config.mjs.
+   The site does not import this file. It lists the values those files already emit.
+   Where a custom property exists, that is the name to write. Other values are
+   literals on the selectors named below; they are not custom properties.
+   TODO(lee): accept this extraction as the brand token set, or replace it.
+   If this file and the sources disagree, the sources win. */
+
+:root {
+  color-scheme: light;
+  --bg: #f7f6f3;
+  --fg: #1c1b19;
+  --muted: #5c5852;
+  --line: #e3dfd6;
+  --link: #0e4d5c;
+  --code-bg: #eeece6;
+  --font: "Geist Serif", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, "Times New Roman", Times, serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  --measure: 65ch;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #131311;
+    --fg: #eceae4;
+    --muted: #b1aba3;
+    --line: #2c2b28;
+    --link: #b7dce7;
+    --code-bg: #1e1e1b;
+  }
+}
+
+/* Selection is not a custom property.
+   Light: background #d3e4ea; color var(--fg).
+   Dark: background #1e4a56; color var(--fg). */
+
+/* Faces, from the @font-face rules in src/styles/global.css.
+   Geist Serif: GeistSerif-Regular.woff2, font-weight 400, font-style normal, font-display swap.
+   Source comment: "Static Regular only (round dots). The variable serif and the square, triangle, and heart cuts stay out."
+   Geist Mono: GeistMono-Variable.woff2, font-weight 100 900, font-style normal, font-display swap.
+   Both files come from the npm package geist. See public/fonts/LICENSE.txt (SIL OFL 1.1).
+   Base.astro preloads the serif file only.
+   Headings, h1–h6, and .site-title: font-weight 400; font-synthesis: none.
+   Source comment: "Geist Serif ships one weight. Size carries the hierarchy; don't faux-bold." */
+
+/* Type size and tracking, as literals (not custom properties).
+   body: font-size 1.0625rem; line-height 1.6.
+   .site-title: font-size 1.05rem; letter-spacing -0.02em.
+   .site-nav: font-size 0.95rem.
+   h1: font-size 1.85rem; letter-spacing -0.03em; line-height 1.15.
+   .post-list time: font-size 0.92rem; font-variant-numeric tabular-nums.
+   .post-list h2: font-size 1.2rem; letter-spacing -0.02em; line-height 1.3.
+   .tags: font-size 0.9rem.
+   .tag-list a: font-size 1.15rem.
+   .tag-list .count: font-variant-numeric tabular-nums.
+   .prose: font-size 1.0625rem; line-height 1.7.
+   .prose h2, .prose h3: line-height 1.25; letter-spacing -0.02em.
+   .prose h2: font-size 1.35rem.
+   .prose h3: font-size 1.12rem.
+   :not(pre) > code: font-size 0.9em.
+   .prose pre: font-size 0.9rem; line-height 1.55; tab-size 2.
+   code, kbd, samp, pre: font-family var(--mono). */
+
+/* Space, as literals (not custom properties).
+   .wrap: width min(var(--measure), calc(100% - 2.5rem)); padding-block 2.25rem 4rem.
+   .site-header: gap 1rem; margin-bottom 2.25rem; padding-bottom 0.9rem; border-bottom 1px solid var(--line).
+   .skip: left 0.75rem; top 0.75rem; padding 0.35rem 0.6rem.
+   h1: margin 0 0 1.15rem.
+   .kicker, .byline: margin -0.35rem 0 1.2rem.
+   .post-header: margin-bottom 1.6rem.
+   .prose > * + *: margin-top 1.05rem.
+   .prose h2: margin-top 2rem.
+   .prose h3: margin-top 1.6rem.
+   .prose ul, .prose ol: padding-left 1.2rem.
+   .prose li + li: margin-top 0.3rem.
+   .prose pre: margin-top 1.25rem; padding 1rem 1.1rem.
+   :not(pre) > code: padding 0.1em 0.35em.
+   .post-list article: grid-template-columns 8.5rem 1fr; column-gap 1.25rem; row-gap 0.3rem; padding 0.95rem 0.
+   .tags: gap 0.35rem 0.75rem.
+   .prose a: text-underline-offset 0.15em.
+   :focus-visible: outline 2px solid var(--link); outline-offset 3px.
+   At max-width 36rem, .post-list article is one column and .site-header stacks with gap 0.45rem. */
+
+/* Radii, as literals (not custom properties).
+   :not(pre) > code: border-radius 0.25em.
+   .prose pre: border-radius 6px.
+   .prose pre code: border-radius 0.
+   Favicon rect: rx 6. See materials/favicon.svg, a copy of public/favicon.svg.
+   Favicon fills: light bg #1c1b19 and fg #f7f6f3; dark bg #eceae4 and fg #131311.
+   Those are --fg and --bg swapped. The site serves public/favicon.svg. */
+
+/* Blockquote, as written on .prose blockquote.
+   margin-left 0; padding-left 1rem; border-left 2px solid var(--line); color var(--muted). */
+
+/* Code themes, from astro.config.mjs markdown.shikiConfig.themes.
+   light: github-light (Shiki inlines it).
+   dark: github-dark, swapped in src/styles/global.css on .astro-code and .astro-code span
+   via --shiki-dark, --shiki-dark-bg, --shiki-dark-font-style, --shiki-dark-font-weight,
+   and --shiki-dark-text-decoration. */
