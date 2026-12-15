@@ -33,6 +33,17 @@ npm run dev
 
 Astro prints a local URL, usually <http://localhost:4321>. `npm run build` writes the static site to `dist/`.
 
+## Brand guidance
+
+[`.ghost/`](.ghost/) is a [ghost](https://github.com/block/ghost) package for agents working on this repo. It records guidance and the visual values the site already uses. `@design-intelligence/ghost` is a dev dependency pinned at `0.37.1`. The folder is not part of the Astro build, so it does not appear in `dist/`.
+
+```bash
+npx ghost gather "<task>"
+npx ghost pull <id>
+```
+
+`gather` prints the full guidance menu for a task. `pull` delivers the cover (`brand.md`) and the node ids you pass. With no ids, `pull` delivers the cover.
+
 ## Deploy
 
 Pushes to `master` run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
