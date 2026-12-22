@@ -13,8 +13,8 @@
   --line: #e3dfd6;
   --link: #0e4d5c;
   --code-bg: #eeece6;
-  --font: "Geist Serif", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, "Times New Roman", Times, serif;
-  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  --font: "IBM Plex Serif", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, "Times New Roman", Times, serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
   --measure: 65ch;
 }
 
@@ -35,17 +35,22 @@
    Dark: background #1e4a56; color var(--fg). */
 
 /* Faces, from the @font-face rules in src/styles/global.css.
-   Geist Serif: GeistSerif-Regular.woff2, font-weight 400, font-style normal, font-display swap.
-   Source comment: "Static Regular only (round dots). The variable serif and the square, triangle, and heart cuts stay out."
-   Geist Mono: GeistMono-Variable.woff2, font-weight 100 900, font-style normal, font-display swap.
-   Both files come from the npm package geist. See public/fonts/LICENSE.txt (SIL OFL 1.1).
-   Base.astro preloads the serif file only.
-   Headings, h1–h6, and .site-title: font-weight 400; font-synthesis: none.
-   Source comment: "Geist Serif ships one weight. Size carries the hierarchy; don't faux-bold." */
+   IBM Plex Serif: IBMPlexSerif-Regular.woff2 (400 normal), IBMPlexSerif-Italic.woff2 (400 italic),
+   IBMPlexSerif-Bold.woff2 (700 normal), IBMPlexSerif-BoldItalic.woff2 (700 italic); font-display swap.
+   IBM Plex Mono: IBMPlexMono-Regular.woff2 (400 normal), IBMPlexMono-Italic.woff2 (400 italic),
+   IBMPlexMono-Bold.woff2 (700 normal); font-display swap.
+   Complete woff2 files live in public/fonts/, copied from @ibm/plex-serif and @ibm/plex-mono.
+   See public/fonts/LICENSE.txt (SIL OFL 1.1).
+   Source comment: "Complete IBM Plex woff2 files, including OpenType GSUB. ss02 is the alternate lowercase g in both Serif and Mono."
+   body: font-feature-settings "ss02" 1 (IBM Plex Serif simple lowercase g).
+   code, kbd, samp, pre: font-feature-settings "ss02" 1 (IBM Plex Mono alternate lowercase g).
+   Base.astro preloads /fonts/IBMPlexSerif-Regular.woff2 only.
+   Headings, h1–h6, and .site-title: font-weight 400.
+   Source comment: "Size carries the hierarchy." */
 
 /* Type size and tracking, as literals (not custom properties).
    body: font-size 1.0625rem; line-height 1.6.
-   .site-title: font-size 1.05rem; letter-spacing -0.02em.
+   .site-title: font-size 0.95rem; letter-spacing -0.02em.
    .site-nav: font-size 0.95rem.
    h1: font-size 1.85rem; letter-spacing -0.03em; line-height 1.15.
    .post-list time: font-size 0.92rem; font-variant-numeric tabular-nums.
@@ -59,7 +64,7 @@
    .prose h3: font-size 1.12rem.
    :not(pre) > code: font-size 0.9em.
    .prose pre: font-size 0.9rem; line-height 1.55; tab-size 2.
-   code, kbd, samp, pre: font-family var(--mono). */
+   code, kbd, samp, pre: font-family var(--mono); font-feature-settings "ss02" 1. */
 
 /* Space, as literals (not custom properties).
    .wrap: width min(var(--measure), calc(100% - 2.5rem)); padding-block 2.25rem 4rem.

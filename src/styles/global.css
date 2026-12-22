@@ -1,16 +1,56 @@
-/* Static Regular only (round dots). The variable serif and the square, triangle, and heart cuts stay out. */
+/* Complete IBM Plex woff2 files, including OpenType GSUB. ss02 is the alternate lowercase g in both Serif and Mono. */
 @font-face {
-  font-family: "Geist Serif";
-  src: url("../../node_modules/geist/dist/fonts/geist-serif/GeistSerif-Regular.woff2") format("woff2");
+  font-family: "IBM Plex Serif";
+  src: url("/fonts/IBMPlexSerif-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Geist Mono";
-  src: url("../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "IBM Plex Serif";
+  src: url("/fonts/IBMPlexSerif-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Serif";
+  src: url("/fonts/IBMPlexSerif-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Serif";
+  src: url("/fonts/IBMPlexSerif-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Bold.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -23,8 +63,8 @@
   --line: #e3dfd6;
   --link: #0e4d5c;
   --code-bg: #eeece6;
-  --font: "Geist Serif", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, "Times New Roman", Times, serif;
-  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  --font: "IBM Plex Serif", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, "Times New Roman", Times, serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
   --measure: 65ch;
 }
 
@@ -54,6 +94,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font);
+  font-feature-settings: "ss02" 1;
   font-size: 1.0625rem;
   line-height: 1.6;
   overflow-wrap: break-word;
@@ -113,14 +154,13 @@ h4,
 h5,
 h6,
 .site-title {
-  /* Geist Serif ships one weight. Size carries the hierarchy; don't faux-bold. */
+  /* Size carries the hierarchy. */
   font-weight: 400;
-  font-synthesis: none;
 }
 
 .site-title {
   color: var(--fg);
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   letter-spacing: -0.02em;
   text-decoration: none;
 }
@@ -157,6 +197,8 @@ kbd,
 samp,
 pre {
   font-family: var(--mono);
+  /* IBM Plex Mono ss02: alternate lowercase g. */
+  font-feature-settings: "ss02" 1;
 }
 
 :not(pre) > code {
