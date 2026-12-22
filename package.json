@@ -10,8 +10,7 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
-    "astro": "^7.4.14",
-    "geist": "^1.9.2"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@design-intelligence/ghost": "0.37.1"
